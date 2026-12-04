@@ -3,31 +3,36 @@
 UAC_FuelTank::UAC_FuelTank()
 {
 	PrimaryComponentTick.bCanEverTick = false;
-	SetMaximalFuelValue(10);
-	SetInitialFuelValue(GetMaximalFuelValue());
+}
+
+void UAC_FuelTank::BeginPlay()
+{
+	Super::BeginPlay();
 }
 
 void UAC_FuelTank::AddFuel(int AddingValue)
 {
 	if (AddingValue < 0) return;
 	
-	if (FuelValue + AddingValue <= MaximalFuelValue)
-		FuelValue += AddingValue;
+	if (CurrentFuelValue + AddingValue <= MaximalFuelValue)
+		CurrentFuelValue += AddingValue;
 	else
-		FuelValue = MaximalFuelValue;
+		CurrentFuelValue = MaximalFuelValue;
 	
-	F_FuelValue.Broadcast(FuelValue);
+	F_FuelValue.Broadcast(CurrentFuelValue);
 }
 
 void UAC_FuelTank::ConsumeFuel(int ConsumeValue)
 {
 	if (ConsumeValue > 0) return;
 	
-	if (FuelValue - ConsumeValue >= 0)
-		FuelValue -= ConsumeValue;
+	if (CurrentFuelValue - ConsumeValue >= 0)
+		CurrentFuelValue -= ConsumeValue;
 	else
-		FuelValue = MinimalFuelValue;
-	
-	F_FuelValue.Broadcast(FuelValue);
+	{
+		CurrentFuelValue = MinimalFuelValue;
+		F_NoFuel.Broadcast();
+	}
+	F_FuelValue.Broadcast(CurrentFuelValue);
 }
 
