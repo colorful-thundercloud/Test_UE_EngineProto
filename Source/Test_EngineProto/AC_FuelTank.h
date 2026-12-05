@@ -4,7 +4,7 @@
 #include "Components/ActorComponent.h"
 #include "AC_FuelTank.generated.h"
 
-DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FDelegate_FuelValue, int, FuelValue);
+DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FDelegate_FuelValue, float, FuelValue);
 DECLARE_DYNAMIC_MULTICAST_DELEGATE(FDelegate_NoFuel);
 
 UCLASS( ClassGroup=(Custom), meta=(BlueprintSpawnableComponent) )
@@ -17,10 +17,10 @@ public:
 	UAC_FuelTank();
 	virtual void BeginPlay() override;
 	
-	UPROPERTY(BlueprintReadWrite)
-	int CurrentFuelValue = 10;
-	UPROPERTY(BlueprintReadWrite)
-	int MaximalFuelValue = 10;
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Fuel Tank Settings", meta = (ClampMin = "1", ClampMax = "100"))
+	float CurrentFuelValue = 10;
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Fuel Tank Settings", meta = (ClampMin = "1", ClampMax = "100"))
+	float MaximalFuelValue = 10;
 	
 private:
 	const int MinimalFuelValue = 0;
@@ -31,8 +31,8 @@ public:
 	bool HasFuel() const { return CurrentFuelValue > MinimalFuelValue; }
 	void SetInitialFuelValue(int InitialValue) { CurrentFuelValue = InitialValue; }
 	
-	void AddFuel(int AddingValue);
-	void ConsumeFuel(int ConsumeValue);
+	void AddFuel(float AddingValue);
+	void ConsumeFuel(float ConsumeValue);
 	
 	FDelegate_FuelValue F_FuelValue;
 	FDelegate_NoFuel F_NoFuel;

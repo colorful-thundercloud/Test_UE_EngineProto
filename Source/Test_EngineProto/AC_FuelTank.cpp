@@ -10,10 +10,8 @@ void UAC_FuelTank::BeginPlay()
 	Super::BeginPlay();
 }
 
-void UAC_FuelTank::AddFuel(int AddingValue)
+void UAC_FuelTank::AddFuel(float AddingValue)
 {
-	if (AddingValue < 0) return;
-	
 	if (CurrentFuelValue + AddingValue <= MaximalFuelValue)
 		CurrentFuelValue += AddingValue;
 	else
@@ -22,11 +20,9 @@ void UAC_FuelTank::AddFuel(int AddingValue)
 	F_FuelValue.Broadcast(CurrentFuelValue);
 }
 
-void UAC_FuelTank::ConsumeFuel(int ConsumeValue)
+void UAC_FuelTank::ConsumeFuel(float ConsumeValue)
 {
-	if (ConsumeValue > 0) return;
-	
-	if (CurrentFuelValue - ConsumeValue >= 0)
+	if (CurrentFuelValue - ConsumeValue >= MinimalFuelValue)
 		CurrentFuelValue -= ConsumeValue;
 	else
 	{
